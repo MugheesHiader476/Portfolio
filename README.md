@@ -21,20 +21,20 @@ The production output is in `dist/`. Deploy it to any static host. For a subdire
 
 ## Content and design
 
-- Content source: `../Mughees_Haider_AI_Engineer_CV_2Page_Final.pdf`. The download in `public/Mughees_Hiader_CV.pdf` corrects the name to Mughees Hiader as requested; all other CV text is unchanged. The original supplied PDF is preserved.
+- Content source: the GitHub account [MugheesHiader476](https://github.com/MugheesHiader476), reviewed December 2026: repository READMEs, code, dependency files, commit history and contribution records. Team projects describe only the parts attributed to Mughees, except Ideon, which Mughees confirmed he built in full. Projects not on GitHub (OceanRoute Nav, Traffic Intersection Simulator, Local LLM Deployment, Traffic Company Management, Containerized Application Environment) come from the CV and are marked "Source not published". Education, coursework and the Civics card come from the CV (`../Mughees_Haider_AI_Engineer_CV_2Page_Final.pdf`). The CV download in `public/Mughees_Hiader_CV.pdf` corrects the name to Mughees Hiader as requested; all other CV text is unchanged. The original supplied PDF is preserved.
 - Structured project and skill content: `src/app/data/portfolio.ts`.
 - Design source: the supplied export of [AI Engineer Portfolio Website (Community)](https://www.figma.com/design/ns8aAitI7a6ok515xZYuXV/AI-Engineer-Portfolio-Website--Community-).
 - Retains the template’s dark navy palette, gradient headings, split about/contact sections, project grid, timeline, and neural background. The hero pairs the introduction with the supplied portrait and stacks them on mobile.
 - Project illustrations are abstract icon treatments, not product screenshots. The supplied photo is stored in `src/assets/mughees.png` and displayed in the hero and About section.
 - The hero portrait follows mouse movement with a spring-smoothed tilt, subtle image parallax, and lighting. It resets on pointer exit and respects reduced-motion preferences and the existing pause control; touch scrolling remains native.
 - Experience is explicitly project-based. The CV contains no employment, publications, or certifications.
-- No repository, demo, or social-profile URLs were supplied; project buttons open accessible detail dialogs.
+- Project dialogs link to public repositories and the SpeakEasy AI live demo. Private repositories (Ideon, Vehicle Damage Inspector, QareebGo, PX4 Airspeed Testing) are marked as private and not linked.
 - The contact form prepares a `mailto:` draft in the visitor’s email app. It does not claim to send mail from the website. Direct email and copy-email actions are available.
 - Scroll reveals respect reduced-motion preferences. The ambient canvas can be paused, stops in hidden tabs, and is static for reduced motion.
 
 ## Verification
 
-`npm run typecheck` and `npm run build` pass. Chrome browser checks cover eight viewport sizes (320–1440px), project filtering, all six detail dialogs, keyboard navigation and focus restoration, additional-project disclosure, CV download integrity, contact validation, clipboard copying, encoded email drafts, scroll reveals, and motion controls.
+`npm run typecheck` and `npm run build` pass. After the December 2026 GitHub content update, the project grid, detail dialogs and links were checked in Chromium at desktop width and at 320px.
 
 No horizontal overflow, JavaScript/console errors, failed HTTP responses, or automated WCAG A/AA violations were found in those checks. Automated accessibility checks supplement manual keyboard and visual review; they are not a conformance certification.
 

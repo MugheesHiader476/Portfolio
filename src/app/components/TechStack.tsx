@@ -1,4 +1,4 @@
-import { Brain, Code2, Database, Sparkles, Terminal } from "lucide-react";
+import { Brain, Code2, Cpu, Database, Sparkles, Terminal } from "lucide-react";
 import { skillGroups } from "../data/portfolio";
 import { Reveal, SectionHeading } from "./Reveal";
 import { trackSpotlight } from "./Spotlight";
@@ -6,6 +6,7 @@ import { trackSpotlight } from "./Spotlight";
 const icons = {
   brain: Brain,
   code: Code2,
+  cpu: Cpu,
   database: Database,
   terminal: Terminal,
 };
@@ -56,9 +57,9 @@ export function TechStack() {
         <Reveal>
           <div className="learning-strip">
             <Sparkles size={19} aria-hidden="true" />
-            <span>Currently learning</span>
+            <span>Currently building</span>
             <span className="learning-divider" aria-hidden="true" />
-            <p>Embeddings & vector databases</p>
+            <p>Damage segmentation with RF-DETR, being trained on Kaggle GPUs</p>
           </div>
         </Reveal>
       </div>

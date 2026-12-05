@@ -4,13 +4,15 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Car,
   ChevronDown,
   Database,
   FileCode2,
+  Github,
+  Lock,
   Leaf,
   Route,
   ShieldCheck,
-  TrafficCone,
 } from "lucide-react";
 import {
   additionalProjects,
@@ -34,47 +36,65 @@ import { useMotionPreferences } from "./MotionPreferences";
 const visuals = {
   retrieval: {
     icon: FileCode2,
-    label: "RETRIEVE → GROUND → DEBUG",
-    code: "RAG",
     tone: "blue",
   },
   leaf: {
     icon: Leaf,
-    label: "IMAGE → ANALYSIS → GUIDANCE",
-    code: "AI",
     tone: "green",
   },
   database: {
     icon: Database,
-    label: "DATA · ACCESS · COORDINATION",
-    code: "SQL",
     tone: "purple",
   },
   route: {
     icon: Route,
-    label: "GRAPHS → PATHS → PREFERENCES",
-    code: "C++",
     tone: "cyan",
   },
   traffic: {
-    icon: TrafficCone,
-    label: "THREADS · PRIORITY · SYNCHRONIZATION",
-    code: "IPC",
+    icon: Car,
     tone: "amber",
   },
   shield: {
     icon: ShieldCheck,
-    label: "COMPLAINTS → CASES → AUDIT",
-    code: "RBAC",
     tone: "pink",
   },
 } as const;
 const categories: ("All projects" | ProjectCategory)[] = [
   "All projects",
   "AI & LLMs",
-  "Web & Data",
+  "Computer Vision",
+  "Full-stack",
   "Systems",
 ];
+
+function ProjectLinks({ project }: { project: Project }) {
+  if (!project.repo && !project.live && !project.privateRepo && !project.notOnGithub)
+    return null;
+  return (
+    <div className="project-links">
+      {project.repo && (
+        <a href={project.repo} target="_blank" rel="noreferrer">
+          <Github size={16} aria-hidden="true" /> Source code
+        </a>
+      )}
+      {project.live && (
+        <a href={project.live} target="_blank" rel="noreferrer">
+          <ArrowUpRight size={16} aria-hidden="true" /> Live demo
+        </a>
+      )}
+      {project.notOnGithub && (
+        <span className="private-repo">
+          <Lock size={15} aria-hidden="true" /> Source not published
+        </span>
+      )}
+      {project.privateRepo && (
+        <span className="private-repo">
+          <Lock size={15} aria-hidden="true" /> Private repository
+        </span>
+      )}
+    </div>
+  );
+}
 
 function ProjectCard({ project }: { project: Project }) {
   const { disabled } = useMotionPreferences();
@@ -118,7 +138,7 @@ function ProjectCard({ project }: { project: Project }) {
     >
       <div className="project-art" aria-hidden="true">
         <div className="art-grid" />
-        <span className="art-code">{visual.code}</span>
+        <span className="art-code">{project.code}</span>
         <span className="project-sequence">
           0{projects.indexOf(project) + 1}
         </span>
@@ -129,9 +149,9 @@ function ProjectCard({ project }: { project: Project }) {
           className="project-art-plane"
           style={{ rotateX, rotateY, transformPerspective: 700 }}
         >
-          <ProjectVisual visual={project.visual} />
+          <ProjectVisual visual={project.visual} chip={project.chip} />
         </m.div>
-        <span className="art-caption">{visual.label}</span>
+        <span className="art-caption">{project.caption}</span>
       </div>
       <div className="project-body">
         <div className="project-meta">
@@ -145,6 +165,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
         <h3>{project.title}</h3>
         <p>{project.description}</p>
+        <p className="project-role">{project.role}</p>
         <ul className="tag-list" aria-label="Project technologies">
           {project.tech.map((tech) => (
             <li key={tech}>{tech}</li>
@@ -173,6 +194,7 @@ function ProjectCard({ project }: { project: Project }) {
               <DialogTitle>{project.title}</DialogTitle>
               <DialogDescription>{project.subtitle}</DialogDescription>
             </DialogHeader>
+            <p className="project-role">{project.role}</p>
             <div className="dialog-details">
               <h4>Inside the project</h4>
               <ul>
@@ -186,6 +208,7 @@ function ProjectCard({ project }: { project: Project }) {
                 <li key={tech}>{tech}</li>
               ))}
             </ul>
+            <ProjectLinks project={project} />
           </DialogContent>
         </Dialog>
       </div>
@@ -212,7 +235,7 @@ export function Projects() {
           label="02 / Selected work"
           title="Ideas, made into systems."
           tone="purple"
-          description="A selection of AI applications, data-driven software, and systems built from the ground up."
+          description="RAG systems, computer vision and full-stack apps from my GitHub, with my role on each team project."
         />
         <Reveal className="project-filters">
           <div role="group" aria-label="Filter featured projects">
@@ -276,7 +299,7 @@ export function Projects() {
                 <span>
                   More things I’ve built
                   <small>
-                    Local models, business software, containers, and games
+                    Desktop software, local models, containers, testing projects, and games
                   </small>
                 </span>
               </span>
@@ -292,6 +315,16 @@ export function Projects() {
                     <h3>{project.title}</h3>
                     <span className="additional-tech">{project.tech}</span>
                     <p>{project.description}</p>
+                    {project.repo && (
+                      <a
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="additional-link"
+                      >
+                        <Github size={14} aria-hidden="true" /> Source code
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}

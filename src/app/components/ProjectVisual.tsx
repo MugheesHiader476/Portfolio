@@ -11,8 +11,14 @@ import {
 } from "lucide-react";
 import type { Project } from "../data/portfolio";
 
-// Abstract illustrations of the CV's project concepts, not application screenshots.
-export function ProjectVisual({ visual }: { visual: Project["visual"] }) {
+// Abstract illustrations of each project's concept, not application screenshots.
+export function ProjectVisual({
+  visual,
+  chip,
+}: {
+  visual: Project["visual"];
+  chip?: string;
+}) {
   return (
     <div
       className={`project-illustration illustration-${visual}`}
@@ -53,7 +59,7 @@ export function ProjectVisual({ visual }: { visual: Project["visual"] }) {
             <Leaf size={67} strokeWidth={1.2} />
             <span className="scan-line" />
           </div>
-          <span className="visual-chip leaf-chip">IMAGE ANALYSIS</span>
+          <span className="visual-chip leaf-chip">{chip ?? "IMAGE ANALYSIS"}</span>
         </>
       )}
       {visual === "database" && (
@@ -73,7 +79,7 @@ export function ProjectVisual({ visual }: { visual: Project["visual"] }) {
           <span className="data-node data-node-three">
             <FileText size={18} />
           </span>
-          <span className="visual-chip data-chip">ACID · RBAC</span>
+          <span className="visual-chip data-chip">{chip ?? "ACID · RBAC"}</span>
         </>
       )}
       {visual === "route" && (
@@ -108,7 +114,7 @@ export function ProjectVisual({ visual }: { visual: Project["visual"] }) {
               <i />
             </span>
           </div>
-          <span className="visual-chip traffic-chip">SYNCHRONIZED FLOW</span>
+          <span className="visual-chip traffic-chip">{chip ?? "SYNCHRONIZED FLOW"}</span>
         </>
       )}
       {visual === "shield" && (
@@ -131,7 +137,7 @@ export function ProjectVisual({ visual }: { visual: Project["visual"] }) {
           <div className="security-badge">
             <ShieldCheck size={52} strokeWidth={1.2} />
           </div>
-          <span className="visual-chip shield-chip">ACCESS · AUDIT</span>
+          <span className="visual-chip shield-chip">{chip ?? "ACCESS · AUDIT"}</span>
         </>
       )}
     </div>

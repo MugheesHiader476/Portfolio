@@ -52,16 +52,17 @@ export function About() {
               systems.
             </p>
             <p>
-              My work spans documentation-grounded RAG, image-based AI, and
-              local language models, alongside databases, algorithms,
-              concurrency, and low-level programming. I learn by turning those
-              ideas into working applications.
+              My work centres on retrieval: hybrid search over pgvector, answers
+              with inspectable source quotations, and evaluation sets to
+              measure them. I also build computer vision apps, multi-agent
+              systems and full-stack software, from FastAPI and Next.js to
+              React Native.
             </p>
             <div className="focus-note">
               <span className="eyebrow">CURRENT FOCUS</span>
               <p>
-                Building FixFlow AI: a debugging assistant grounded in official
-                technical documentation.
+                Building FixFlow: a private chat assistant that answers from your
+                uploads, Gmail, Drive, GitHub and Slack, with cited sources.
               </p>
               <a href="#projects">
                 Explore the project{" "}

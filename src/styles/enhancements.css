@@ -841,3 +841,62 @@
     display: none;
   }
 }
+
+/* GitHub-sourced project metadata: role, source links, private badge. */
+.project-body p.project-role,
+.project-dialog p.project-role,
+.project-role {
+  flex: none;
+  margin-top: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #ac9ddb;
+  margin-bottom: 18px;
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.project-links a,
+.project-links .private-repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 185, 220, 0.28);
+  font-size: 12px;
+  color: #c9d6f2;
+}
+.project-links a:hover,
+.project-links a:focus-visible {
+  color: #e2d4ff;
+  border-color: rgba(226, 212, 255, 0.6);
+}
+.project-links .private-repo {
+  color: #8f9bb8;
+  border-style: dashed;
+}
+.additional-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  min-height: 32px;
+  font-size: 11px;
+  color: #a7b9dc;
+}
+.additional-link:hover,
+.additional-link:focus-visible {
+  color: #e2d4ff;
+}
+.contact-info .text-link + .text-link {
+  margin-top: 4px;
+}
+/* An odd final skill card spans the full row instead of sitting alone. */
+.skills-grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

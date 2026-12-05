@@ -4,7 +4,7 @@ import {
   ArrowDownRight,
   ArrowUpRight,
   Brain,
-  Cpu,
+  Eye,
   Download,
   Layers3,
   Sparkles,
@@ -17,7 +17,7 @@ import { Portrait } from "./Portrait";
 import { AnimatedWords, ExpertiseRibbon, Magnetic } from "./MotionDetails";
 import { useMotionPreferences } from "./MotionPreferences";
 
-const icons = { brain: Brain, cpu: Cpu, layers: Layers3 };
+const icons = { brain: Brain, eye: Eye, layers: Layers3 };
 
 export function Hero({ ambientPaused }: { ambientPaused: boolean }) {
   const [selectedFocus, setSelectedFocus] = useState(0);
@@ -63,15 +63,15 @@ export function Hero({ ambientPaused }: { ambientPaused: boolean }) {
                 gradient
                 delay={0.12}
               />
-              <span className="sr-only"> — Aspiring AI Engineer</span>
+              <span className="sr-only"> — AI/ML Engineer</span>
             </m.h1>
             <m.p {...entrance(0.17)} className="hero-role">
               Building intelligent systems.
             </m.p>
             <m.p {...entrance(0.24)} className="hero-description">
-              Aspiring AI Engineer turning software fundamentals into practical
-              <br className="desktop-break" /> RAG, LLM, and intelligent software
-              applications.
+              AI/ML engineer building RAG, semantic search, retrieval and LLM
+              <br className="desktop-break" /> applications, plus computer vision and
+              full-stack software.
             </m.p>
             <m.div {...entrance(0.31)} className="hero-focus-picker">
               <div

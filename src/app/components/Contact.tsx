@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  Github,
   ArrowUp,
   ArrowUpRight,
   Check,
@@ -178,6 +179,15 @@ export function Contact({
                 {profile.location} · {profile.university}
               </span>
             </div>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+              className="text-link"
+            >
+              <Github size={16} aria-hidden="true" /> github.com/
+              {profile.githubHandle}
+            </a>
             <a href={profile.cv} download className="text-link">
               <Download size={16} aria-hidden="true" /> Download my CV
             </a>

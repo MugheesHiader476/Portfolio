@@ -8,16 +8,16 @@ const experience = [
     label: "AI & intelligent systems",
     title: "Grounding AI in practical applications",
     description:
-      "Developing documentation-aware debugging with FixFlow AI, building image-based plant analysis with LeafScan AI, and experimenting with open-source models locally through Ollama.",
-    tags: ["RAG & LLMs", "Image-based AI", "Local inference"],
+      "Building cited retrieval with FixFlow and RAHBAR, a multi-agent idea validator with a fine-tuned scorer in Ideon, and computer vision for rice leaf disease and rental-car damage.",
+    tags: ["RAG & retrieval", "Agents & fine-tuning", "Computer vision"],
   },
   {
     icon: Code2,
     label: "Software & systems",
     title: "Building beyond the interface",
     description:
-      "Applying database design, access control, custom algorithms, and concurrency to full-stack and systems projects. Testing software quality through functional testing and SonarQube analysis.",
-    tags: ["Full-stack applications", "Concurrency", "Software quality"],
+      "Shipping full-stack apps with FastAPI, Next.js, NestJS, Expo and Electron on PostgreSQL, Redis and MongoDB, with Docker, Kubernetes and CI. Building systems from fundamentals: custom data structures, Dijkstra routing, and concurrency with threads, semaphores and IPC.",
+    tags: ["Full-stack applications", "Docker & Kubernetes", "Systems programming"],
   },
   {
     icon: Leaf,
