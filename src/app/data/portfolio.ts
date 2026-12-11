@@ -7,7 +7,7 @@
 export const profile = {
   name: "Mughees Hiader",
   role: "AI/ML Engineer",
-  email: "i243181@isb.nu.edu.pk",
+  email: "mugheeshiader55@gmail.com",
   github: "https://github.com/MugheesHiader476",
   githubHandle: "MugheesHiader476",
   website: "https://mugheeshiader.vercel.app",
