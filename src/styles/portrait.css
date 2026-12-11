@@ -42,7 +42,7 @@
 }
 .portrait-stage {
   position: relative;
-  perspective: 1100px;
+  perspective: 900px;
   isolation: isolate;
 }
 .portrait-halo {
@@ -60,7 +60,6 @@
   z-index: -1;
   border: 1px solid #9c8ae03d;
   border-radius: 28px;
-  transform: rotate(4deg);
   pointer-events: none;
 }
 .portrait-card {
@@ -83,11 +82,11 @@
 .portrait-photo {
   display: block;
   position: absolute;
-  left: -3%;
-  top: -3%;
-  width: 106%;
+  left: -5%;
+  top: -5%;
+  width: 110%;
   max-width: none;
-  height: 106%;
+  height: 110%;
   object-fit: cover;
   object-position: center 35%;
   user-select: none;
@@ -106,6 +105,9 @@
   transition: opacity 250ms;
   mix-blend-mode: soft-light;
 }
+.portrait-card {
+  will-change: transform;
+}
 .portrait-caption {
   position: absolute;
   bottom: 34px;
@@ -117,7 +119,8 @@
   font: 9px ui-monospace, monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transform: translateZ(15px);
+  text-shadow: 0 2px 8px #0009;
+  transform: translateZ(40px);
 }
 .portrait-caption-line {
   width: 20px;
@@ -138,7 +141,7 @@
   box-shadow: 0 8px 24px #0003;
   color: #dce5f7;
   font: 10px ui-monospace, monospace;
-  transform: translateZ(28px);
+  transform: translateZ(60px);
 }
 .about-portrait-frame {
   overflow: hidden;
@@ -150,6 +153,9 @@
   object-position: center 30%;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait-stage[data-interactive="true"] .portrait-light {
+    opacity: 0.75;
+  }
   .portrait-stage[data-interactive="true"]:hover .portrait-light {
     opacity: 1;
   }
@@ -240,8 +246,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .portrait-card,
-  .portrait-photo {
+  .portrait-photo,
+  .portrait-halo {
     transform: none !important;
+  }
+  .portrait-outline {
+    transform: rotate(4deg) !important;
   }
   .portrait-light {
     display: none;
