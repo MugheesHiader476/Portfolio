@@ -69,9 +69,9 @@ export function Hero({ ambientPaused }: { ambientPaused: boolean }) {
               Building intelligent systems.
             </m.p>
             <m.p {...entrance(0.24)} className="hero-description">
-              AI/ML engineer building RAG, semantic search, retrieval and LLM
-              <br className="desktop-break" /> applications, plus computer vision and
-              full-stack software.
+              AI/ML engineer building RAG and LLM applications and
+              <br className="desktop-break" /> fine-tuning models, plus computer
+              vision and full-stack software.
             </m.p>
             <m.div {...entrance(0.31)} className="hero-focus-picker">
               <div

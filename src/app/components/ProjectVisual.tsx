@@ -1,5 +1,7 @@
 import {
+  BadgeCheck,
   Brain,
+  Cpu,
   Database,
   FileCode2,
   FileText,
@@ -115,6 +117,56 @@ export function ProjectVisual({
             </span>
           </div>
           <span className="visual-chip traffic-chip">{chip ?? "SYNCHRONIZED FLOW"}</span>
+        </>
+      )}
+      {visual === "tuning" && (
+        <>
+          <div className="visual-endpoint">
+            <Cpu size={24} strokeWidth={1.5} />
+          </div>
+          <div className="flow-connector">
+            <span />
+          </div>
+          <div className="visual-core adapter-core">
+            <span className="adapter-layer" />
+            <span className="adapter-layer adapter-layer-tuned" />
+            <span className="adapter-layer" />
+            <span className="adapter-layer adapter-layer-tuned" />
+          </div>
+          <div className="flow-connector">
+            <span />
+          </div>
+          <div className="visual-endpoint">
+            <BadgeCheck size={25} strokeWidth={1.5} />
+          </div>
+          <span className="visual-chip tuning-chip">{chip ?? "FINE-TUNED"}</span>
+        </>
+      )}
+      {visual === "signal" && (
+        <>
+          <div className="leak-rig">
+            <div className="vibration-bars">
+              {[38, 62, 45, 80, 55, 96, 70, 48, 84, 58, 40, 66, 50, 30].map(
+                (height, index) => (
+                  <i
+                    key={index}
+                    style={{ height: `${height}%`, animationDelay: `${index * -0.17}s` }}
+                  />
+                ),
+              )}
+            </div>
+            <div className="pipe-sections">
+              {[1, 2, 3, 4, 5].map((section) => (
+                <span
+                  key={section}
+                  className={section === 3 ? "pipe-section is-leak" : "pipe-section"}
+                >
+                  {section}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="visual-chip signal-chip">{chip ?? "LEAK DETECTED"}</span>
         </>
       )}
       {visual === "shield" && (

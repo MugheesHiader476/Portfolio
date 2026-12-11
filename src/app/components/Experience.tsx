@@ -1,5 +1,5 @@
 import { Brain, Code2, GraduationCap, Leaf } from "lucide-react";
-import { coursework } from "../data/portfolio";
+import { communityWork, coursework, education } from "../data/portfolio";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const experience = [
@@ -8,8 +8,8 @@ const experience = [
     label: "AI & intelligent systems",
     title: "Grounding AI in practical applications",
     description:
-      "Building cited retrieval with FixFlow and RAHBAR, a multi-agent idea validator with a fine-tuned scorer in Ideon, and computer vision for rice leaf disease and rental-car damage.",
-    tags: ["RAG & retrieval", "Agents & fine-tuning", "Computer vision"],
+      "Building cited retrieval with FixFlow and RAHBAR, and a multi-agent idea validator, Ideon, whose scorer I fine-tuned with QLoRA and evaluated against base and hosted models. Also computer vision for rice leaf disease and rental-car damage, and a vibration-based water leak detector on an ESP32.",
+    tags: ["RAG & retrieval", "LLM fine-tuning", "Agents", "Computer vision", "Sensor ML"],
   },
   {
     icon: Code2,
@@ -21,11 +21,10 @@ const experience = [
   },
   {
     icon: Leaf,
-    label: "Community-based work · Civics course project",
-    title: "Wildlife preservation & awareness",
-    description:
-      "Completed field-based community work at Islamabad Wildlife Park through FAST–NUCES. Documented species at risk, researched conservation threats, and prepared practical policy recommendations.",
-    tags: ["Field work", "Conservation research", "Public awareness"],
+    label: communityWork.label,
+    title: communityWork.title,
+    description: communityWork.description,
+    tags: communityWork.tags,
   },
 ];
 
@@ -53,11 +52,11 @@ export function Experience() {
                   <GraduationCap size={22} aria-hidden="true" />
                 </span>
                 <span className="eyebrow">EDUCATION</span>
-                <span className="education-date">Expected 2028</span>
+                <span className="education-date">{education.date}</span>
               </div>
-              <h3>BS Software Engineering</h3>
-              <p className="institution">FAST–NUCES · Islamabad</p>
-              <p>National University of Computer and Emerging Sciences</p>
+              <h3>{education.degree}</h3>
+              <p className="institution">{education.institution}</p>
+              <p>{education.institutionFull}</p>
               <div className="coursework">
                 <h4>Academic foundations</h4>
                 <ul className="tag-list">

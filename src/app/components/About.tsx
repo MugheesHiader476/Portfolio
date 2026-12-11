@@ -54,9 +54,11 @@ export function About() {
             <p>
               My work centres on retrieval: hybrid search over pgvector, answers
               with inspectable source quotations, and evaluation sets to
-              measure them. I also build computer vision apps, multi-agent
-              systems and full-stack software, from FastAPI and Next.js to
-              React Native.
+              measure them. I have hands-on fine-tuning experience too: I
+              trained a QLoRA adapter on Qwen2.5 so Ideon’s scorer cites its
+              evidence, then served it in Kubernetes. I also build computer
+              vision apps, sensor-based ML like a water leak detector, and
+              full-stack software, from FastAPI and Next.js to React Native.
             </p>
             <div className="focus-note">
               <span className="eyebrow">CURRENT FOCUS</span>

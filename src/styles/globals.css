@@ -795,6 +795,13 @@ main {
   font-size: 8px;
   color: #b8c5dc;
 }
+.part-of {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 8px;
+  color: #c9b8f5;
+}
 .in-progress > span {
   width: 4px;
   height: 4px;

@@ -699,6 +699,89 @@
     transform: rotate(360deg);
   }
 }
+/* Fine-tuning illustration: base model → adapter layers → accepted score. */
+.adapter-core {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 12px;
+}
+.adapter-layer {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(var(--tone), 0.25);
+}
+.adapter-layer-tuned {
+  width: 62%;
+  background: rgb(var(--tone));
+  box-shadow: 0 0 8px rgba(var(--tone), 0.6);
+}
+.tuning-chip {
+  right: 6%;
+  bottom: 2px;
+}
+/* Leak detector illustration: vibration spectrum over five pipe sections. */
+.leak-rig {
+  width: 220px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vibration-bars {
+  height: 58px;
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  padding-inline: 6px;
+}
+.vibration-bars > i {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(0deg, rgba(var(--tone), 0.2), rgba(var(--tone), 0.75));
+  transform-origin: bottom;
+  animation: vibration-pulse 1.6s ease-in-out infinite alternate;
+}
+.pipe-sections {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(var(--tone), 0.3);
+  border-radius: 999px;
+  background: #101d2c;
+}
+.pipe-section {
+  display: grid;
+  place-items: center;
+  height: 20px;
+  border-radius: 999px;
+  font:
+    8px ui-monospace,
+    monospace;
+  color: rgba(var(--tone), 0.7);
+  background: rgba(var(--tone), 0.08);
+}
+.pipe-section.is-leak {
+  color: #ffd9d9;
+  background: rgba(240, 110, 110, 0.35);
+  box-shadow: 0 0 12px rgba(240, 110, 110, 0.45);
+}
+.signal-chip {
+  right: 5%;
+  top: 0;
+}
+@keyframes vibration-pulse {
+  from {
+    transform: scaleY(0.55);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
 @keyframes flow-pulse {
   0%,
   15% {
@@ -830,6 +913,7 @@
   .monogram-orbit .orbit-ring,
   .flow-connector > span,
   .scan-line,
+  .vibration-bars > i,
   .car {
     animation: none;
   }

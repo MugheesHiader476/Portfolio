@@ -11,8 +11,11 @@ import {
   Github,
   Lock,
   Leaf,
+  Link2,
   Route,
   ShieldCheck,
+  SlidersHorizontal,
+  Waves,
 } from "lucide-react";
 import {
   additionalProjects,
@@ -58,11 +61,20 @@ const visuals = {
     icon: ShieldCheck,
     tone: "pink",
   },
+  tuning: {
+    icon: SlidersHorizontal,
+    tone: "purple",
+  },
+  signal: {
+    icon: Waves,
+    tone: "cyan",
+  },
 } as const;
 const categories: ("All projects" | ProjectCategory)[] = [
   "All projects",
   "AI & LLMs",
   "Computer Vision",
+  "ML & IoT",
   "Full-stack",
   "Systems",
 ];
@@ -140,7 +152,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="art-grid" />
         <span className="art-code">{project.code}</span>
         <span className="project-sequence">
-          0{projects.indexOf(project) + 1}
+          {String(projects.indexOf(project) + 1).padStart(2, "0")}
         </span>
         <span className="project-cover-mark">
           <Icon size={54} strokeWidth={1.25} />
@@ -160,6 +172,12 @@ function ProjectCard({ project }: { project: Project }) {
             <span className="in-progress">
               <span />
               In development
+            </span>
+          )}
+          {project.partOf && !project.inProgress && (
+            <span className="part-of">
+              <Link2 size={11} aria-hidden="true" />
+              Part of {project.partOf}
             </span>
           )}
         </div>
@@ -189,6 +207,7 @@ function ProjectCard({ project }: { project: Project }) {
               </span>
               <span className="eyebrow">
                 {project.category}
+                {project.partOf ? ` / Part of ${project.partOf}` : ""}
                 {project.inProgress ? " / In development" : ""}
               </span>
               <DialogTitle>{project.title}</DialogTitle>
@@ -235,7 +254,7 @@ export function Projects() {
           label="02 / Selected work"
           title="Ideas, made into systems."
           tone="purple"
-          description="RAG systems, computer vision and full-stack apps from my GitHub, with my role on each team project."
+          description="RAG systems, a fine-tuned model, computer vision, sensor ML and full-stack apps from my GitHub, with my role on each team project."
         />
         <Reveal className="project-filters">
           <div role="group" aria-label="Filter featured projects">
