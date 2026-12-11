@@ -92,6 +92,7 @@
   user-select: none;
 }
 .portrait-shade,
+.portrait-holo,
 .portrait-light {
   position: absolute;
   inset: 0;
@@ -107,6 +108,22 @@
 }
 .portrait-card {
   will-change: transform;
+}
+/* Holographic foil: a rainbow band that slides with the card's angle. */
+.portrait-holo {
+  opacity: 0;
+  background-image: linear-gradient(
+    115deg,
+    transparent 22%,
+    rgba(255, 92, 205, 0.55) 34%,
+    rgba(110, 170, 255, 0.55) 44%,
+    rgba(90, 240, 210, 0.5) 54%,
+    rgba(255, 226, 120, 0.45) 64%,
+    transparent 76%
+  );
+  background-size: 260% 260%;
+  mix-blend-mode: overlay;
+  transition: opacity 400ms;
 }
 .portrait-caption {
   position: absolute;
@@ -158,6 +175,11 @@
   }
   .portrait-stage[data-interactive="true"]:hover .portrait-light {
     opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-stage[data-interactive="true"] .portrait-holo {
+    opacity: 0.45;
   }
 }
 @media (max-width: 1000px) and (min-width: 768px) {
@@ -253,7 +275,8 @@
   .portrait-outline {
     transform: rotate(4deg) !important;
   }
-  .portrait-light {
+  .portrait-light,
+  .portrait-holo {
     display: none;
     transition: none;
   }
